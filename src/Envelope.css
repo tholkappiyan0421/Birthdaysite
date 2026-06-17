@@ -1,0 +1,198 @@
+/* === 1. LOCK THE SCREEN & FULL LAVENDER GRADIENT === */
+.page-wrapper {
+    margin: 0;
+    padding: 0;
+    position: fixed; 
+    top: 0; left: 0;
+    width: 100vw; height: 100dvh; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    
+    /* Rich Lavender Animated Background */
+    background: linear-gradient(-45deg, #E6E6FA, #D8BFD8, #C8A2C8, #E6E6FA);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* === 2. MAGICALLY TWINKLING BIRTHDAY EMOJIS === */
+.bg-animation {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    z-index: 1; 
+    pointer-events: none; 
+}
+
+.bg-emoji {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    opacity: 0; 
+    bottom: -150px; 
+    animation: floatUpEmoji 15s linear infinite, pulseGlowEmoji 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatUpEmoji {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-120vh) scale(0.6); }
+}
+
+@keyframes pulseGlowEmoji {
+    0% { opacity: 0.4; filter: blur(1px); }
+    100% { opacity: 1; filter: blur(5px); transform: scale(1.05); }
+}
+
+/* === 3. CENTERED CONTAINER === */
+.container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10; 
+}
+
+/* === 4. THE LAVENDER ENVELOPE === */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #A981D4; /* Deep Lavender Base */
+    border-radius: 8px; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15); 
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+}
+
+.flap {
+    position: absolute; top: 0; left: 0;
+    border-style: solid; border-width: 100px 150px;
+    border-color: #9B70C1 transparent transparent transparent; /* Slightly darker top */
+    transform-origin: top;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s, z-index 0.2s ease 0.4s;
+    z-index: 4;
+}
+
+.envelope-front { position: absolute; z-index: 3; }
+.left-fold { top: 0; left: 0; border-style: solid; border-width: 100px 150px 100px 0; border-color: transparent #B893DF transparent transparent; } /* Lighter sides */
+.right-fold { top: 0; right: 0; border-style: solid; border-width: 100px 0 100px 150px; border-color: transparent transparent transparent #B893DF; }
+.bottom-fold { bottom: 0; left: 0; border-style: solid; border-width: 0 150px 100px 150px; border-color: transparent transparent #A378CC transparent; }
+
+/* === 5. THE LETTER (MODERN UI) === */
+.letter {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px; height: 180px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s; 
+    z-index: 2;
+    overflow: hidden;
+    opacity: 0; 
+}
+
+.letter::-webkit-scrollbar { width: 6px; }
+.letter::-webkit-scrollbar-track { background: transparent; }
+.letter::-webkit-scrollbar-thumb { background: #B893DF; border-radius: 10px; } /* Lavender scrollbar */
+
+/* Bouncing Text */
+.click-instruction {
+    position: absolute;
+    bottom: -60px;
+    color: #5D3F8A; /* Deep Indigo-Lavender */
+    font-weight: 600;
+    letter-spacing: 1px;
+    animation: bounce 2s infinite;
+    text-align: center;
+    width: 100%;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* === 6. ANIMATION STATES (OPENING) === */
+.container.open { cursor: default; }
+
+.container.open .envelope { transform: translateY(150px); }
+.container.open .flap { transform: rotateX(180deg); z-index: 1; }
+
+.container.open .letter {
+    transform: translate(-50%, -50%) translateY(-150px); 
+    z-index: 5;
+    opacity: 1;
+    width: 90vw;
+    max-width: 600px;
+    height: 85dvh; 
+    max-height: 800px;
+    border-radius: 24px; 
+    box-shadow: 0 25px 50px -12px rgba(93, 63, 138, 0.25), 0 0 0 1px rgba(0,0,0,0.05); /* Soft purple shadow */
+    overflow-y: auto; 
+    padding: 40px; 
+}
+
+/* === 7. TEXT & IMAGE STYLING === */
+.letter-content { display: flex; flex-direction: column; align-items: center; }
+.letter-content h1 { color: #5D3F8A; font-size: 26px; text-align: center; margin-top: 0; margin-bottom: 24px; font-weight: 700; } /* Dark purple heading */
+.letter-content p { color: #4a4a4a; font-size: 16px; line-height: 1.7; margin-bottom: 16px; text-align: left; width: 100%; }
+.treat-section { margin-top: 40px; text-align: center; border-top: 2px dashed #D8BFD8; padding-top: 30px; width: 100%; }
+.treat-section h2 { color: #9B70C1; font-size: 22px; margin-bottom: 15px; } /* Medium lavender subhead */
+.treat-img { width: 180px; height: auto; border-radius: 12px; }
+
+/* === 8. MOBILE RESPONSIVENESS === */
+@media (max-width: 500px) {
+    .container.open .letter { height: 88dvh; width: 92vw; padding: 25px; }
+    .letter-content h1 { font-size: 22px; }
+    .letter-content p { font-size: 15px; }
+}
+
+/* === 9. PURE COLOR PAPER EXPLOSION === */
+.center-blast-wrapper {
+    position: absolute;
+    top: 50%; 
+    left: 50%;
+    width: 0; 
+    height: 0;
+    pointer-events: none; 
+    z-index: 20; 
+    overflow: visible;
+}
+
+/* The colored paper confetti */
+.blast-particle {
+    position: absolute;
+    width: 12px; 
+    height: 18px;
+    opacity: 0;
+    border-radius: 2px;
+    animation: popOut cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes popOut {
+    0% { 
+        transform: translate(0, 0) rotate(0deg) scale(0); 
+        opacity: 1; 
+    }
+    60% { 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.2); 
+        opacity: 0; 
+    }
+}
